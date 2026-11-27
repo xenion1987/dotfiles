@@ -1,0 +1,6 @@
+# Public identity for the dotfiles repository (included via includeIf)
+[user]
+  name = Xenion1987
+  email = 39803750+Xenion1987@users.noreply.github.com
+[core]
+  hooksPath = .githooks

@@ -1,0 +1,25 @@
+{{- /*
+  Per-machine configuration. Answers are stored only in the local
+  ~/.config/chezmoi/chezmoi.toml and never end up in this repository.
+*/ -}}
+{{- $profile := promptChoiceOnce . "profile" "Machine profile" (list "private" "work") -}}
+{{- $name := promptStringOnce . "git.name" "Git user.name for this machine" -}}
+{{- $email := promptStringOnce . "git.email" "Git user.email for this machine" -}}
+{{- $signingKey := promptStringOnce . "git.signingKey" "Git SSH signing key path (empty = no signing)" -}}
+{{- $kde := and (eq .chezmoi.os "linux") (ne (lookPath "plasmashell") "") -}}
+
+[data]
+  profile = {{ $profile | quote }}
+  kde = {{ $kde }}
+
+[data.git]
+  name = {{ $name | quote }}
+  email = {{ $email | quote }}
+  signingKey = {{ $signingKey | quote }}
+
+[git]
+  autoCommit = false
+  autoPush = false
+
+[diff]
+  exclude = ["scripts"]

@@ -1,7 +1,9 @@
 // Syncthing ignore patterns, managed by chezmoi (.chezmoitemplates/stignore).
 // Syncthing does not sync this file itself; chezmoi deploys it per folder.
 //
-// (?d) = may be deleted if it blocks the removal of a directory
+// (?d) = may be deleted when it is the only thing keeping a directory from
+//        being removed (otherwise a remote deletion of that directory fails
+//        with "directory not empty" and the folder sync stalls)
 // (?i) = case-insensitive match
 
 // ---------------------------------------------------------------------------
@@ -58,8 +60,8 @@
 (?d).#*
 (?d)#*#
 // JetBrains / VS Code local state
-.idea/workspace.xml
-.vscode/.ropeproject
+(?d).idea/workspace.xml
+(?d).vscode/.ropeproject
 
 // ---------------------------------------------------------------------------
 // Temporary and partial files
@@ -73,22 +75,23 @@
 // ---------------------------------------------------------------------------
 // Build artifacts, caches and environments
 // ---------------------------------------------------------------------------
-__pycache__
-.ansible
-.pytest_cache
-.mypy_cache
-.ruff_cache
-.terraform
-.terragrunt-cache
-.terraform.lock.hcl
-.venv*
-venv
-ansible_collections
-collections
-node_modules
-.direnv
+(?d)__pycache__
+(?d).ansible
+(?d).pytest_cache
+(?d).mypy_cache
+(?d).ruff_cache
+(?d).terraform
+(?d).terragrunt-cache
+(?d).terraform.lock.hcl
+(?d).venv*
+(?d)venv
+(?d)ansible_collections
+(?d)collections
+(?d)node_modules
+(?d).direnv
 
 // ---------------------------------------------------------------------------
 // Large, machine-specific data
+// No (?d): never delete this automatically, even if its parent is removed
 // ---------------------------------------------------------------------------
 ArkDedicatedServer

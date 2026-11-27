@@ -1,0 +1,10 @@
+{{ if and (eq .chezmoi.os "linux") (eq (index .chezmoi.osRelease "id") "fedora") -}}
+#!/usr/bin/env bash
+# Re-runs whenever the package list changes (it is part of the rendered script).
+set -euo pipefail
+
+{{ range .packages.fedora.copr -}}
+sudo dnf copr enable -y {{ . | quote }}
+{{ end -}}
+sudo dnf install -y --skip-unavailable {{ .packages.fedora.dnf | join " " }}
+{{ end -}}

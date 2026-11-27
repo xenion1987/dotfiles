@@ -1,0 +1,80 @@
+# Packages installed on request (no pure dependencies).
+# Maintain by hand: use `brew bundle cleanup` to spot drift, never
+# `brew bundle dump --force` (it would add dependencies and work-only entries).
+
+# Taps
+tap "anomalyco/tap"
+
+# Shell & CLI basics
+brew "bat"
+brew "btop"
+brew "coreutils"
+brew "cowsay"
+brew "eza"
+brew "fastfetch"
+brew "fd"
+brew "fzf"
+brew "gnu-sed"
+brew "pwgen"
+brew "ripgrep"
+brew "tree"
+brew "watch"
+brew "wget"
+brew "yq"
+
+# Dotfiles & sync
+brew "chezmoi"
+brew "syncthing", restart_service: :changed
+
+# Dev tooling
+brew "ast-grep"
+brew "direnv"
+brew "gh"
+brew "git"
+brew "git-crypt"
+brew "glab"
+brew "go"
+brew "hadolint"
+brew "lazygit"
+brew "neovim"
+brew "node"
+brew "prek"
+brew "shellcheck"
+brew "shfmt"
+brew "tmux"
+brew "uv"
+brew "yamlfmt"
+brew "anomalyco/tap/opencode-v2", trusted: true
+
+# Containers, Kubernetes, IaC
+brew "cloud-provider-kind"
+brew "flux"
+brew "helm"
+brew "k9s"
+brew "kubecm"
+brew "kubecolor"
+brew "kubectx"
+brew "kubelogin"
+brew "kubernetes-cli"
+brew "kubeseal"
+brew "kustomize"
+brew "lazydocker"
+brew "minikube"
+brew "opentofu"
+brew "skopeo"
+brew "terraform-docs"
+brew "terragrunt"
+brew "trivy"
+
+# Apps
+cask "amethyst"
+cask "vorssaint"
+cask "wezterm@nightly"
+
+# Python CLI tools via uv
+uv "awscli"
+uv "pre-commit"
+
+# Machine-local additions (unmanaged, never committed)
+local_brewfile = File.join(__dir__, "Brewfile.local")
+instance_eval(File.read(local_brewfile), local_brewfile) if File.exist?(local_brewfile)

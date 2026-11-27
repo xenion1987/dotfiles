@@ -1,0 +1,38 @@
+# External sources. git-repo externals are cloned once; oh-my-zsh and
+# ohmyzsh-full-autoupdate keep them up to date afterwards.
+
+[".oh-my-zsh"]
+  type = "git-repo"
+  url = "https://github.com/ohmyzsh/ohmyzsh.git"
+
+[".oh-my-zsh/custom/themes/powerlevel10k"]
+  type = "git-repo"
+  url = "https://github.com/romkatv/powerlevel10k.git"
+  clone.args = ["--depth", "1"]
+
+[".oh-my-zsh/custom/plugins/zsh-autosuggestions"]
+  type = "git-repo"
+  url = "https://github.com/zsh-users/zsh-autosuggestions.git"
+
+[".oh-my-zsh/custom/plugins/zsh-syntax-highlighting"]
+  type = "git-repo"
+  url = "https://github.com/zsh-users/zsh-syntax-highlighting.git"
+
+[".oh-my-zsh/custom/plugins/ohmyzsh-full-autoupdate"]
+  type = "git-repo"
+  url = "https://github.com/Pilaton/OhMyZsh-full-autoupdate.git"
+
+[".tmux/plugins/tpm"]
+  type = "git-repo"
+  url = "https://github.com/tmux-plugins/tpm.git"
+
+{{- $fontDir := "" }}
+{{- if eq .chezmoi.os "darwin" }}{{ $fontDir = "Library/Fonts" }}{{ end }}
+{{- if eq .chezmoi.os "linux" }}{{ $fontDir = ".local/share/fonts" }}{{ end }}
+{{- range list "Regular" "Bold" "Italic" "Bold Italic" }}
+
+["{{ $fontDir }}/MesloLGS NF {{ . }}.ttf"]
+  type = "file"
+  url = "https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20{{ . | replace " " "%20" }}.ttf"
+  refreshPeriod = "720h"
+{{- end }}

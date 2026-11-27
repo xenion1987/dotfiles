@@ -1,4 +1,9 @@
 [global]
 load_dotenv = true
 [whitelist]
-prefix = ["~/workspace", "~/syncThing/workspace", "~/Nextcloud/Sync/workspace"]
+prefix = [
+  "~/workspace",
+  "~/syncThing/workspace",
+  "~/syncThing/Arbeit/workspace",
+  "~/Nextcloud/Sync/workspace",
+]

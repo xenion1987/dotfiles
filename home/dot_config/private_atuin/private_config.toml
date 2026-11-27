@@ -7,6 +7,6 @@ enabled = false
 enabled = false
 autostart = false
 [dotfiles]
-enabled = true
+enabled = false
 [sync]
 records = true

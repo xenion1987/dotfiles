@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+
+# Default paths (can be overridden in paths.local).
+# Directories that do not exist on this machine are skipped, so OS-specific
+# entries (e.g. Homebrew on macOS) can live here without a template.
+PATHS_FIRST=(
+  "${HOME}/.local/bin"
+  "/opt/homebrew/opt/gnu-sed/libexec/gnubin"
+  "/opt/homebrew/opt/coreutils/libexec/gnubin"
+)
+
+PATHS_LAST=(
+  "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+  "/Applications/WezTerm.app/Contents/MacOS"
+)
+
+# Optional local override
+LOCAL_FILE="${HOME}/.sh.d/paths.local"
+if [[ -f "${LOCAL_FILE}" ]]; then
+  # shellcheck source=/dev/null
+  . "${LOCAL_FILE}"
+fi
+
+# _add_path <first|last> <path...>
+_add_path() {
+  local position="${1}"
+  shift
+
+  for p in "${@}"; do
+    # Skip if path does not exist or is already included
+    [[ -d "${p}" ]] || continue
+    [[ ":${PATH}:" == *":${p}:"* ]] && continue
+
+    if [[ "${position}" == first ]]; then
+      PATH="${p}:${PATH}"
+    else
+      PATH="${PATH}:${p}"
+    fi
+  done
+}
+
+_add_path first "${PATHS_FIRST[@]}"
+_add_path last "${PATHS_LAST[@]}"
+
+export PATH
+
+# Homebrew bundle file managed by chezmoi (macOS)
+[[ ! -f "${HOME}/.config/homebrew/Brewfile" ]] || export HOMEBREW_BUNDLE_FILE="${HOME}/.config/homebrew/Brewfile"

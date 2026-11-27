@@ -119,8 +119,8 @@ BITWARDEN_FLATPAK_SSH_SOCKET="${HOME}/.var/app/com.bitwarden.desktop/data/.bitwa
 [[ ! -S "${BITWARDEN_FLATPAK_SSH_SOCKET}" ]] || export SSH_AUTH_SOCK="${BITWARDEN_FLATPAK_SSH_SOCKET}"
 unset BITWARDEN_FLATPAK_SSH_SOCKET
 
-# atuin
-[[ ! -f "${HOME}/.atuin/bin/env" ]] || . "${HOME}/.atuin/bin/env"
+# atuin (installed to ~/.atuin without touching any rc files)
+[[ ! -d "${HOME}/.atuin/bin" ]] || path=("${HOME}/.atuin/bin" $path)
 if (( ${+commands[atuin]} )); then
   eval "$(atuin init zsh --disable-up-arrow)"
   . <(atuin gen-completions --shell zsh)

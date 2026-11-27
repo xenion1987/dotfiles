@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Blocks commits whose staged changes contain work-related data.
+#
+# Denied patterns live outside the repository, one per line, in
+#   ~/.config/dotfiles/deny-patterns
+# (case-insensitive fixed strings, '#' starts a comment), so the patterns
+# themselves never end up in git.
+set -euo pipefail
+
+deny_file="${XDG_CONFIG_HOME:-${HOME}/.config}/dotfiles/deny-patterns"
+patterns=()
+
+if [[ -f "${deny_file}" ]]; then
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+    [[ -z "${line}" || "${line}" == \#* ]] && continue
+    patterns+=("${line}")
+  done <"${deny_file}"
+fi
+
+if ((${#patterns[@]} == 0)); then
+  echo "pre-commit: warning: no deny patterns configured in ${deny_file}" >&2
+  exit 0
+fi
+
+grep_args=()
+for p in "${patterns[@]}"; do
+  grep_args+=(-e "${p}")
+done
+
+# Added lines and file names in the staged changes
+staged="$(git diff --cached --no-color -U0 --diff-filter=ACMR | grep -E '^(\+|diff --git)' || true)"
+if hits="$(grep -niF "${grep_args[@]}" <<<"${staged}")"; then
+  echo "pre-commit: blocked: staged changes contain denied patterns:" >&2
+  sed 's/^/  /' <<<"${hits}" >&2
+  exit 1
+fi

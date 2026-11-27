@@ -1,0 +1,94 @@
+// Syncthing ignore patterns, managed by chezmoi (.chezmoitemplates/stignore).
+// Syncthing does not sync this file itself; chezmoi deploys it per folder.
+//
+// (?d) = may be deleted if it blocks the removal of a directory
+// (?i) = case-insensitive match
+
+// ---------------------------------------------------------------------------
+// OS metadata
+// ---------------------------------------------------------------------------
+// macOS
+(?d).DS_Store
+(?d)._*
+(?d).AppleDouble
+(?d).LSOverride
+(?d).Spotlight-V100
+(?d).TemporaryItems
+(?d).Trashes
+(?d).fseventsd
+(?d).DocumentRevisions-V100
+
+// Windows
+(?d)(?i)desktop.ini
+(?d)(?i)Thumbs.db
+(?d)(?i)Thumbs.db:encryptable
+(?d)(?i)ehthumbs.db
+(?d)(?i)ehthumbs_vista.db
+(?d)$RECYCLE.BIN
+(?d)*.lnk
+
+// Linux / KDE
+(?d).directory
+(?d).Trash-*
+(?d).nfs*
+(?d).fuse_hidden*
+
+// ---------------------------------------------------------------------------
+// Office and document lock/temp files
+// ---------------------------------------------------------------------------
+// Microsoft Office owner/lock files (e.g. ~$Report.docx) and temp files
+(?d)~$*
+(?d)~*.tmp
+(?d)~WRL*.tmp
+(?d)(?i)*.~tmp
+// LibreOffice lock files
+(?d).~lock.*#
+
+// ---------------------------------------------------------------------------
+// Editors
+// ---------------------------------------------------------------------------
+// Vim/Neovim swap, undo and backup files
+(?d)*.sw[a-p]
+(?d).*.sw[a-p]
+(?d)*.un~
+(?d)*~
+(?d).netrwhist
+(?d)4913
+// Emacs lock and auto-save files
+(?d).#*
+(?d)#*#
+// JetBrains / VS Code local state
+.idea/workspace.xml
+.vscode/.ropeproject
+
+// ---------------------------------------------------------------------------
+// Temporary and partial files
+// ---------------------------------------------------------------------------
+(?d)*.tmp
+(?d)*.temp
+(?d)*.part
+(?d)*.crdownload
+(?d)*.download
+
+// ---------------------------------------------------------------------------
+// Build artifacts, caches and environments
+// ---------------------------------------------------------------------------
+__pycache__
+.ansible
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.terraform
+.terragrunt-cache
+.terraform.lock.hcl
+.venv*
+venv
+ansible_collections
+collections
+node_modules
+.direnv
+
+// ---------------------------------------------------------------------------
+// Large, machine-specific data
+// ---------------------------------------------------------------------------
+ArkDedicatedServer

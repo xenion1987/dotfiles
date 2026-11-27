@@ -1,0 +1,6 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+# Refresh the font cache after the MesloLGS NF fonts were installed.
+set -euo pipefail
+command -v fc-cache >/dev/null && fc-cache -f "${HOME}/.local/share/fonts"
+{{ end -}}

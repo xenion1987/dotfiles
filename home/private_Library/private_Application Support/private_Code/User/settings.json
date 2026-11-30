@@ -53,7 +53,7 @@
   "telemetry.feedback.enabled": false,
   "telemetry.telemetryLevel": "off",
   "terminal.explorerKind": "external",
-  "terminal.external.osxExec": "/opt/homebrew/bin/ghostty",
+  "terminal.external.osxExec": "WezTerm.app",
   "terminal.integrated.fontSize": 14,
   "terminal.integrated.initialHint": false,
   "terminal.integrated.scrollback": 10000,

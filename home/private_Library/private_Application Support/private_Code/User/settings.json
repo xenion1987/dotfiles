@@ -1,0 +1,85 @@
+{
+  "[dockerfile]": {
+    "editor.defaultFormatter": "ms-azuretools.vscode-docker"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[shellscript]": {
+    "editor.defaultFormatter": "mads-hartmann.bash-ide-vscode",
+    "editor.indentSize": 2
+  },
+  "[yaml]": {
+    "diffEditor.ignoreTrimWhitespace": false,
+    "editor.autoIndent": "full",
+    "editor.defaultFormatter": "redhat.vscode-yaml",
+    "editor.insertSpaces": true,
+    "editor.quickSuggestions": {
+      "comments": false,
+      "other": true,
+      "strings": true
+    },
+    "editor.tabSize": 2
+  },
+  "chat.agent.enabled": false,
+  "chat.commandCenter.enabled": false,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "editor.fontSize": 14,
+  "editor.formatOnSave": true,
+  "editor.rulers": [
+    80,
+    120
+  ],
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "extensions.ignoreRecommendations": true,
+  "files.associations": {
+    "*.tf": "terraform",
+    "*.pp": "ruby"
+  },
+  "files.autoSave": "off",
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "git.autofetch": "all",
+  "git.autofetchPeriod": 90,
+  "git.autorefresh": true,
+  "git.confirmSync": false,
+  "git.ignoreRebaseWarning": true,
+  "git.pullTags": false,
+  "inlineChat.accessibleDiffView": "off",
+  "notebook.lineNumbers": "on",
+  "remote.autoForwardPortsSource": "hybrid",
+  "shellformat.flag": "-i 2",
+  "telemetry.feedback.enabled": false,
+  "telemetry.telemetryLevel": "off",
+  "terminal.explorerKind": "external",
+  "terminal.external.osxExec": "/opt/homebrew/bin/ghostty",
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.initialHint": false,
+  "terminal.integrated.scrollback": 10000,
+  "update.showReleaseNotes": false,
+  "vsicons.dontShowNewVersionMessage": true,
+  "workbench.colorTheme": "Monokai Dimmed",
+  "workbench.editor.empty.hint": "hidden",
+  "workbench.iconTheme": "vscode-icons",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "chat.disableAIFeatures": true,
+  "workbench.settings.applyToAllProfiles": [
+    "chat.agent.enabled",
+    "chat.commandCenter.enabled",
+    "chat.disableAIFeatures",
+    "inlineChat.accessibleDiffView",
+    "telemetry.feedback.enabled",
+    "terminal.integrated.initialHint",
+  ],
+  "workbench.startupEditor": "none",
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "diffEditor.hideUnchangedRegions.enabled": true,
+  "diffEditor.renderSideBySide": false,
+  "editor.tabSize": 2,
+  "dev.containers.dockerPath": "podman",
+  "dev.containers.dockerComposePath": "podman-compose",
+  "dev.containers.dockerSocketPath": ""
+}

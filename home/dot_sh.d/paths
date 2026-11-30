@@ -7,6 +7,7 @@ PATHS_FIRST=(
   "${HOME}/.local/bin"
   "/opt/homebrew/opt/gnu-sed/libexec/gnubin"
   "/opt/homebrew/opt/coreutils/libexec/gnubin"
+  "/opt/homebrew/bin"
 )
 
 PATHS_LAST=(
@@ -22,21 +23,33 @@ if [[ -f "${LOCAL_FILE}" ]]; then
 fi
 
 # _add_path <first|last> <path...>
+# Entries are added in the given order. Entries already present in PATH are
+# moved to the requested position instead of being skipped.
 _add_path() {
   local position="${1}"
   shift
+  local p added=""
 
   for p in "${@}"; do
-    # Skip if path does not exist or is already included
+    # Skip if path does not exist
     [[ -d "${p}" ]] || continue
-    [[ ":${PATH}:" == *":${p}:"* ]] && continue
 
-    if [[ "${position}" == first ]]; then
-      PATH="${p}:${PATH}"
-    else
-      PATH="${PATH}:${p}"
-    fi
+    # Remove existing occurrences so the entry can be repositioned
+    PATH=":${PATH}:"
+    PATH="${PATH//:"${p}":/:}"
+    PATH="${PATH#:}"
+    PATH="${PATH%:}"
+
+    added="${added:+${added}:}${p}"
   done
+
+  [[ -n "${added}" ]] || return 0
+
+  if [[ "${position}" == first ]]; then
+    PATH="${added}${PATH:+:${PATH}}"
+  else
+    PATH="${PATH:+${PATH}:}${added}"
+  fi
 }
 
 _add_path first "${PATHS_FIRST[@]}"

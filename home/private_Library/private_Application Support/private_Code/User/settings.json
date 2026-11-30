@@ -59,7 +59,6 @@
   "terminal.integrated.scrollback": 10000,
   "update.showReleaseNotes": false,
   "vsicons.dontShowNewVersionMessage": true,
-  "workbench.colorTheme": "Monokai Dimmed",
   "workbench.editor.empty.hint": "hidden",
   "workbench.iconTheme": "vscode-icons",
   "workbench.secondarySideBar.defaultVisibility": "hidden",

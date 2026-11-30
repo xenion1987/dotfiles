@@ -28,9 +28,14 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply xenion1987
 | `git.signingKey`| SSH signing key path (empty = no signing)    |
 
 The answers are stored in `~/.config/chezmoi/chezmoi.toml` only and are
-**never** committed. Commits inside this repository always use the public
-identity from [`home/dot_config/git/private-identity`](home/dot_config/git/private-identity)
-(via `includeIf`).
+**never** committed. The identity for commits inside this repository is set
+in its local `.git/config` only, together with the commit hooks:
+
+```sh
+git -C "$(chezmoi source-path)/.." config user.name  "<name>"
+git -C "$(chezmoi source-path)/.." config user.email "<email>"
+git -C "$(chezmoi source-path)/.." config core.hooksPath .githooks
+```
 
 On first apply chezmoi also:
 

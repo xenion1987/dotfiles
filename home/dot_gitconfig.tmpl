@@ -16,10 +16,6 @@
 [commit]
   gpgsign = true
 {{- end }}
-# The dotfiles repository itself always commits with the private identity,
-# regardless of this machine's profile.
-[includeIf "gitdir:{{ .chezmoi.workingTree }}/"]
-  path = ~/.config/git/private-identity
 # Unmanaged, machine-local additions
 [include]
   path = ~/.gitconfig.local

@@ -3,7 +3,6 @@
 packages:
   fedora:
     copr:
-      - atim/lazygit
       - wezfurlong/wezterm-nightly
     dnf:
       - bat

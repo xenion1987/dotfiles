@@ -170,7 +170,15 @@ A pre-commit hook ([`.githooks/pre-commit`](.githooks/pre-commit)) rejects
 staged changes that contain any pattern from
 `~/.config/dotfiles/deny-patterns` (one case-insensitive string per line).
 The hook path is set in the repository's local `.git/config` (see
-[New machine](#new-machine)).
+[New machine](#new-machine)). Start from the commented template:
+
+```sh
+mkdir -p ~/.config/dotfiles
+cp "$(chezmoi source-path)/../docs/deny-patterns.example" ~/.config/dotfiles/deny-patterns
+chmod 600 ~/.config/dotfiles/deny-patterns
+```
+
+Without active patterns the hook only prints a warning.
 
 ## Homebrew
 

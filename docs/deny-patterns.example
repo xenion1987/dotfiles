@@ -1,0 +1,24 @@
+# Deny patterns for the dotfiles pre-commit hook (.githooks/pre-commit).
+# Commits are blocked if added lines or file names contain one of these.
+#
+# Rules:
+#   - one pattern per line, matched as fixed string (no regex), case-insensitive
+#   - empty lines and lines starting with '#' are ignored
+#   - no trailing comments: "foo # bar" is the pattern "foo # bar"
+#   - leading/trailing spaces are part of the pattern
+#   - prefer unique strings; short words cause false positives
+#
+# Copy to ~/.config/dotfiles/deny-patterns; that file is machine-local and
+# never committed (see .chezmoiignore).
+# Uncomment or add entries as needed:
+
+# Employer / company domains
+#example-corp
+#example-corp.com
+
+# Internal hostnames, projects, customers
+#intern.example.net
+#project-codename
+
+# Work e-mail addresses
+#firstname.lastname@example-corp.com

@@ -1,3 +1,11 @@
+# PATH setup. Must come before `direnv export` below: when leaving a direnv
+# directory, direnv restores PATH to the value it saw when loading the
+# .envrc, so entries added after that point would get lost (e.g. atuin, whose
+# precmd hook then fails). Machine-local entries go to ~/.sh.d/paths.local.
+[[ ! -s "${HOME}/.sh.d/paths" ]] || . "${HOME}/.sh.d/paths"
+[[ ! -d "${HOME}/.atuin/bin" ]] || path=("${HOME}/.atuin/bin" $path)
+typeset -U path
+
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -119,8 +127,8 @@ BITWARDEN_FLATPAK_SSH_SOCKET="${HOME}/.var/app/com.bitwarden.desktop/data/.bitwa
 [[ ! -S "${BITWARDEN_FLATPAK_SSH_SOCKET}" ]] || export SSH_AUTH_SOCK="${BITWARDEN_FLATPAK_SSH_SOCKET}"
 unset BITWARDEN_FLATPAK_SSH_SOCKET
 
-# atuin (installed to ~/.atuin without touching any rc files)
-[[ ! -d "${HOME}/.atuin/bin" ]] || path=("${HOME}/.atuin/bin" $path)
+# atuin (installed to ~/.atuin without touching any rc files; PATH is set at
+# the top of this file)
 if (( ${+commands[atuin]} )); then
   eval "$(atuin init zsh --disable-up-arrow)"
   . <(atuin gen-completions --shell zsh)
@@ -130,6 +138,8 @@ fi
 # Qualifiers: . = regular files, @ = symlinks, N = no error if nothing matches.
 for f in "${HOME}"/.sh.d/*(.,@N); do
   [[ "${f}" == *.example ]] && continue
+  # paths and paths.local are sourced at the top of this file.
+  [[ "${f:t}" == paths || "${f:t}" == paths.local ]] && continue
   [[ ! -s "${f}" ]] || . "${f}"
 done
 unset f

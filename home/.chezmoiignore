@@ -12,10 +12,8 @@ Library/Application Support/Code/User/snippets/shellscript.json
 {{ if ne .chezmoi.os "darwin" }}
 .config/homebrew
 Library
-{{ end }}
-
-{{ if ne .chezmoi.os "linux" }}
-.config/albert
+# The Arbeit folder is only synced to the work Mac
+syncthing/Arbeit
 {{ end }}
 
 {{ if not .kde }}

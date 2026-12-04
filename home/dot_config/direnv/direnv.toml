@@ -3,7 +3,9 @@ load_dotenv = true
 [whitelist]
 prefix = [
   "~/workspace",
+  "~/syncthing/workspace",
   "~/syncThing/workspace",
+  "~/syncthing/Arbeit/workspace",
   "~/syncThing/Arbeit/workspace",
   "~/Nextcloud/Sync/workspace",
 ]

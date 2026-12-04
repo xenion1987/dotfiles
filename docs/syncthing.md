@@ -2,7 +2,7 @@
 
 chezmoi only manages the per-folder files that Syncthing does not sync
 itself: `.stignore` (shared template in `.chezmoitemplates/stignore`) and the
-`.stfolder` marker for `~/syncThing/Arbeit` and `~/syncThing/obsidian`.
+`.stfolder` marker for `~/syncthing/Arbeit` and `~/syncthing/obsidian`.
 The device identity and configuration are **not** part of this repository.
 
 ## Replacing a machine (keep the device ID)
@@ -60,7 +60,7 @@ GUI (<http://127.0.0.1:8384>) and back to *Send & Receive* once they are in sync
 
 | Symptom                                 | Cause / fix                                                                                                         |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| "permission denied" creating folders    | Old home path in `config.xml` (see above), or files owned by `root`: `sudo chown -R "$(whoami)":staff ~/syncThing` |
+| "permission denied" creating folders    | Old home path in `config.xml` (see above), or files owned by `root`: `sudo chown -R "$(whoami)":staff ~/syncthing` |
 | "folder marker missing"                 | `.stfolder` missing – run `chezmoi apply`                                                                           |
 | Remote device unreachable               | Its address may collide with a VPN subnet; disconnect the VPN or move the remote network                           |
 | Deleted directory keeps failing to sync | It still contains ignored files without `(?d)` in `.stignore`                                                       |

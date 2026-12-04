@@ -1,1 +1,0 @@
-git commit -m "$(git branch --show-current | sed 's,/,: ,g')"

@@ -1,0 +1,28 @@
+// Place your key bindings in this file to override the defaults
+[
+    {
+        "key": "alt+e",
+        "command": "-gl.explainSelectedCode",
+        "when": "config.gitlab.duoChat.enabled && editorHasSelection && !gitlab:noAccount"
+    },
+    {
+        "key": "alt+d",
+        "command": "-gl.openChat",
+        "when": "config.gitlab.duoChat.enabled && !gitlab:noAccount"
+    },
+    {
+        "key": "alt+n",
+        "command": "-gl.newChatConversation",
+        "when": "config.gitlab.duoChat.enabled && !gitlab:noAccount"
+    },
+    {
+        "key": "alt+t",
+        "command": "-gl.generateTests",
+        "when": "config.gitlab.duoChat.enabled && editorHasSelection && !gitlab:noAccount"
+    },
+    {
+        "key": "alt+r",
+        "command": "-gl.refactorCode",
+        "when": "config.gitlab.duoChat.enabled && editorHasSelection && !gitlab:noAccount"
+    }
+]

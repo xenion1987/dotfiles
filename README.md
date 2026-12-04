@@ -1,125 +1,185 @@
 # dotfiles
 
-Personal configuration files managed with [GNU Stow](https://www.gnu.org/software/stow/).
-Supports **Linux (KDE/Wayland)** and **macOS**.
+Personal configuration files managed with [chezmoi](https://www.chezmoi.io).
+Supports **macOS** and **Linux (Fedora KDE)**.
 
-Each package directory mirrors the structure of `$HOME`. Stow creates symlinks
-from `$HOME` into the corresponding package directory.
+The chezmoi source state lives in [`home/`](home) (see `.chezmoiroot`).
+Templates (`*.tmpl`) are rendered per machine; OS-specific files are filtered
+in [`home/.chezmoiignore`](home/.chezmoiignore).
 
-## Installation
-
-| Tool     | Install                                        |
-| -------- | ---------------------------------------------- |
-| albert   | https://albertlauncher.github.io/installation/ |
-| atuin    | https://docs.atuin.sh/cli/guide/installation/  |
-| direnv   | https://direnv.net/docs/installation.html      |
-| ghostty  | https://ghostty.org/docs/install/binary        |
-| git      | Package manager                                |
-| LazyVim  | https://www.lazyvim.org/installation           |
-| nvim     | Package manager                                |
-| stow     | Package manager                                |
-| tmux     | Package manager                                |
-| vim      | Package manager                                |
-| VSCodium | https://vscodium.com/                          |
-| wezterm  | https://wezterm.org/installation.html          |
-| zsh      | Package manager                                |
-
-
-## Machine-specific Overrides
-
-Some settings are intentionally **not** tracked in this repo.
-Create these files locally — they will be sourced automatically if they exist:
-
-### `.gitconfig`
+## New machine
 
 ```sh
-cp "${DOTFILES_DIR}"/git/.gitconfig.local.example "${HOME}/.gitconfig.local"
+# macOS (Homebrew required: https://brew.sh)
+brew install chezmoi
+chezmoi init --apply xenion1987
+
+# Fedora
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply xenion1987
 ```
 
-**Example:**
+`chezmoi init` asks once per machine for:
 
-```ini
-[user]
-	name = Xenion1987
-	email = 39803750+Xenion1987@users.noreply.github.com
-```
+| Prompt          | Used for                                     |
+| --------------- | -------------------------------------------- |
+| `profile`       | `private` or `work`                          |
+| `git.name`      | `user.name` in `~/.gitconfig`                |
+| `git.email`     | `user.email` in `~/.gitconfig`               |
+| `git.signingKey`| SSH signing key path (empty = no signing)    |
 
-### `.zshrc`
+The answers are stored in `~/.config/chezmoi/chezmoi.toml` only and are
+**never** committed. The identity for commits inside this repository is set
+in its local `.git/config` only, together with the commit hooks:
 
 ```sh
-cp "${DOTFILES_DIR}"/zsh/.zshrc.local.example "${HOME}/.zshrc.local"
+git -C "$(chezmoi source-path)/.." config user.name  "<name>"
+git -C "$(chezmoi source-path)/.." config user.email "<email>"
+git -C "$(chezmoi source-path)/.." config core.hooksPath .githooks
 ```
 
-**Example:**
+On first apply chezmoi also:
+
+- clones oh-my-zsh, Powerlevel10k, zsh plugins and TPM (`.chezmoiexternal.toml.tmpl`)
+- installs the MesloLGS NF fonts
+- installs packages: `Brewfile` on macOS, `.chezmoidata/packages.yaml` on Fedora
+- installs atuin and the tmux plugins
+
+## How chezmoi works
+
+```text
+GitHub (xenion1987/dotfiles)
+        │  git clone / git pull
+        ▼
+Source state   ~/.local/share/chezmoi        ← local clone of this repo
+        │  + ~/.config/chezmoi/chezmoi.toml   ← per-machine answers
+        │  render templates, apply .chezmoiignore
+        ▼
+$HOME          ~/.zshrc, ~/.gitconfig, …     ← real files (copies)
+```
+
+chezmoi always applies the state of the **local clone**; it never fetches on
+its own. `chezmoi apply` runs in this order:
+
+1. `run_*_before_*` scripts
+2. files, directories and externals (e.g. `~/.config/homebrew/Brewfile`)
+3. `run_*_after_*` scripts (e.g. `brew bundle` with that Brewfile)
+
+`run_onchange_` scripts re-run only when their rendered content changes (they
+embed hashes of the files they depend on); `run_once_` scripts run once per
+machine. The state is kept in `~/.config/chezmoi/chezmoistate.boltdb`.
+
+## Making changes
+
+### 1. Edit the source (preferred, required for templates)
 
 ```sh
-osctx() { __osctx "$@" && [[ -s ~/.config/openstack/.osctx ]] && . ~/.config/openstack/.osctx; }
+chezmoi edit --apply ~/.zshrc   # edit the source file and apply it
 ```
 
-### `.sh.d/`
+Templates (`*.tmpl`, e.g. `.gitconfig`, `.stignore`) must be edited this way:
+the file in `$HOME` is the rendered result with machine-specific values, which
+must never go back into the repo.
 
-Once `shell` is _stowed_, you may copy each `$HOME/.sh.d/<TYPE>.local.example` to
-`$HOME/.sh.d/<TYPE>.local` and modify it's contents.
+### 2. Edit in `$HOME`, then take the change over
 
-## Adding a New Package
+For changes made directly in `$HOME`, or by programs that rewrite their own
+config (e.g. Claude Code `/config`):
 
 ```sh
-# 1. Create the package directory mirroring $HOME structure
-mkdir -p "${HOME}/workspace/dotfiles/${PACKAGE}/.config/${PACKAGE}"
-
-# 2. Move the existing config into the repo
-mv "${HOME}/.config/${PACKAGE}" "${HOME}/workspace/dotfiles/${PACKAGE}/.config/"
-
-# 3. Symlink it back via Stow
-stow --target="${HOME}" --dir="${HOME}/workspace/dotfiles" "${PACKAGE}"
-
-# 4. Commit
-cd "${HOME}/workspace/dotfiles" && git add "${PACKAGE}" && git commit -m "feat: add ${PACKAGE} config"
+chezmoi status          # managed files that differ (M = modified)
+chezmoi diff            # details
+chezmoi re-add          # copy changed files from $HOME back into the source
 ```
 
-## Useful Stow Commands
+`chezmoi re-add` skips templates on purpose; transfer such changes by hand with
+`chezmoi edit`.
+
+### 3. Add a new file
 
 ```sh
-# Set dotfiles dir
-DOTFILES_DIR="${HOME}/workspace/dotfiles"
-
-# Global usable command
-stow --dir="${DOTFILES_DIR}" --target="${HOME}" "${PACKAGE}"
-
-# Preview what would be symlinked (dry run)
-stow --simulate --dir="${DOTFILES_DIR}" --target="${HOME}" "${PACKAGE}"
-
-# Re-apply a package (e.g. after adding a new file)
-stow --restow --dir="${DOTFILES_DIR}" --target="${HOME}" "${PACKAGE}"
-
-# Remove symlinks for a package
-stow --delete --dir="${DOTFILES_DIR}" --target="${HOME}" "${PACKAGE}"
-
-# Adopt existing files into the repo (then review with git diff!)
-stow --adopt --dir="${DOTFILES_DIR}" --target="${HOME}" "${PACKAGE}"
+chezmoi add ~/.config/foo/config.toml
+chezmoi add --template ~/.config/bar.conf   # if it needs per-machine values
 ```
 
-## Setup `tmux`
+Files listed in `.chezmoiignore` (`*.local`, `Brewfile.local`, …) are refused.
+
+### Commit and push
+
+Changes only live in the local clone until they are committed and pushed:
 
 ```sh
-DOTFILES_DIR="${HOME}/workspace/dotfiles"
-stow --dir="${DOTFILES_DIR}" --target="${HOME}" tmux
-git clone https://github.com/tmux-plugins/tpm "${HOME}/.tmux/plugins/tpm"
-tmux new-session -d -s install_plugins "${HOME}/.tmux/plugins/tpm/bin/install_plugins"
+chezmoi cd                      # shell in ~/.local/share/chezmoi
+git status
+git diff
+git add -A
+git commit -m "update: <package>: <what changed>"
+git pull --rebase               # in case another machine pushed meanwhile
+git push
+exit
 ```
 
-That's all. Start `tmux`.
-
-## Setup `oh-my-zsh` + `powerlevel10k`
+Without changing directories:
 
 ```sh
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
-p10k_dir="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k"
-git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$p10k_dir"
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-rm -f "${HOME}/.zshrc"
-DOTFILES_DIR="${HOME}/workspace/dotfiles"
-stow --dir="${DOTFILES_DIR}" --target="${HOME}" zsh
-cp "${DOTFILES_DIR}"/zsh/.zshrc.local.example "${HOME}/.zshrc.local"
+chezmoi git -- add -A
+chezmoi git -- commit -m "update: <package>: <what changed>"
+chezmoi git -- pull --rebase
+chezmoi git -- push
 ```
+
+Inside the clone the repository identity and the pre-commit guard apply
+through its local `.git/config` (see [New machine](#new-machine)). `autoCommit`/`autoPush` are disabled on purpose, so every
+change is reviewed before it reaches GitHub.
+
+### Other machines
+
+```sh
+chezmoi update          # git pull + apply
+```
+
+If a managed file was changed locally in the meantime, `chezmoi apply` asks
+before overwriting it. `chezmoi merge <file>` opens a three-way merge.
+
+### Cheat sheet
+
+| Situation                              | Command                                   |
+| -------------------------------------- | ----------------------------------------- |
+| Change a file deliberately             | `chezmoi edit --apply <file>`             |
+| A program changed its config           | `chezmoi re-add`                          |
+| Add a new file                         | `chezmoi add <file>`                      |
+| What differs?                          | `chezmoi status` / `chezmoi diff`         |
+| Send changes to GitHub                 | `chezmoi cd` → `git commit` → `git push`  |
+| Get changes from other machines        | `chezmoi update`                          |
+
+## Machine-specific and work data
+
+Nothing traceable to an employer belongs in this repository. Put such
+settings into unmanaged local files (listed in `.chezmoiignore`, so
+`chezmoi add` refuses them):
+
+| File                                   | Purpose                              |
+| -------------------------------------- | ------------------------------------ |
+| `~/.gitconfig.local`                   | extra git settings                   |
+| `~/.zshrc.local`                       | zsh functions/settings               |
+| `~/.sh.d/aliases.local`, `paths.local` | aliases, `PATHS_FIRST`/`PATHS_LAST`  |
+| `~/.config/homebrew/Brewfile.local`    | additional Homebrew/uv packages      |
+
+### Leak protection
+
+A pre-commit hook ([`.githooks/pre-commit`](.githooks/pre-commit)) rejects
+staged changes that contain any pattern from
+`~/.config/dotfiles/deny-patterns` (one case-insensitive string per line).
+The hook path is set in the repository's local `.git/config` (see
+[New machine](#new-machine)).
+
+## Homebrew
+
+`~/.config/homebrew/Brewfile` contains packages installed on request only,
+no dependencies. It is applied by chezmoi whenever it changes.
+Use `brew bundle cleanup` to find drift and add entries by hand; do not use
+`brew bundle dump --force`, as it would add dependencies and work-only entries.
+
+## Syncthing
+
+See [docs/syncthing.md](docs/syncthing.md): managed files, replacing a
+machine while keeping its device ID, and troubleshooting.

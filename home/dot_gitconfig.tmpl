@@ -1,0 +1,21 @@
+[core]
+  pager = bat -pp
+[pull]
+  rebase = false
+[push]
+  autoSetupRemote = true
+[init]
+  defaultBranch = main
+[user]
+  name = {{ .git.name }}
+  email = {{ .git.email }}
+{{- if .git.signingKey }}
+  signingkey = {{ .git.signingKey }}
+[gpg]
+  format = ssh
+[commit]
+  gpgsign = true
+{{- end }}
+# Unmanaged, machine-local additions
+[include]
+  path = ~/.gitconfig.local

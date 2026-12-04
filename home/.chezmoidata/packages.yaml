@@ -1,0 +1,23 @@
+# Package lists for Fedora (macOS uses dot_config/homebrew/Brewfile).
+# Package names are not verified yet; dnf skips unavailable ones.
+packages:
+  fedora:
+    copr:
+      - atim/lazygit
+      - wezfurlong/wezterm-nightly
+    dnf:
+      - bat
+      - direnv
+      - eza
+      - fd-find
+      - fzf
+      - git
+      - jq
+      - lazygit
+      - neovim
+      - ripgrep
+      - tmux
+      - uv
+      - vim-enhanced
+      - wezterm
+      - zsh

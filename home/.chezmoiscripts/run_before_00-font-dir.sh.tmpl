@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# chezmoi does not create missing parent directories for externals, and the
+# user font directory does not exist on a fresh system. Create it before the
+# MesloLGS NF externals are written.
+set -euo pipefail
+{{ if eq .chezmoi.os "darwin" -}}
+mkdir -p -m 700 "${HOME}/Library/Fonts"
+{{- else if eq .chezmoi.os "linux" -}}
+mkdir -p "${HOME}/.local/share/fonts"
+{{- end }}

@@ -1,0 +1,27 @@
+# Target paths that chezmoi must not manage on certain machines.
+
+# Machine-local, unmanaged files (also prevents an accidental `chezmoi add`)
+.gitconfig.local
+.zshrc.local
+.sh.d/*.local
+.config/homebrew/Brewfile.local
+.config/dotfiles
+# VS Code snippets with work-specific content stay local
+Library/Application Support/Code/User/snippets/shellscript.json
+
+{{ if ne .chezmoi.os "darwin" }}
+.config/homebrew
+Library
+{{ end }}
+
+{{ if ne .chezmoi.os "linux" }}
+.config/albert
+{{ end }}
+
+{{ if not .kde }}
+.config/dolphinrc
+.config/kglobalshortcutsrc
+.config/konsolerc
+.config/krunnerrc
+.config/spectaclerc
+{{ end }}

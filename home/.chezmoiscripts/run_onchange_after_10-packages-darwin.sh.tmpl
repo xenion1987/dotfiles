@@ -1,0 +1,17 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# Re-runs whenever the Brewfile (or the local Brewfile.local) changes.
+# Brewfile hash: {{ include "dot_config/homebrew/Brewfile" | sha256sum }}
+{{- $local := joinPath .chezmoi.homeDir ".config/homebrew/Brewfile.local" }}
+{{- if stat $local }}
+# Brewfile.local hash: {{ include $local | sha256sum }}
+{{- end }}
+set -euo pipefail
+
+if ! command -v brew >/dev/null; then
+  echo "Homebrew is missing: https://brew.sh" >&2
+  exit 1
+fi
+
+brew bundle --no-upgrade --file="${HOME}/.config/homebrew/Brewfile"
+{{ end -}}

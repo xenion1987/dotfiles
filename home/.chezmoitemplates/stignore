@@ -1,0 +1,97 @@
+// Syncthing ignore patterns, managed by chezmoi (.chezmoitemplates/stignore).
+// Syncthing does not sync this file itself; chezmoi deploys it per folder.
+//
+// (?d) = may be deleted when it is the only thing keeping a directory from
+//        being removed (otherwise a remote deletion of that directory fails
+//        with "directory not empty" and the folder sync stalls)
+// (?i) = case-insensitive match
+
+// ---------------------------------------------------------------------------
+// OS metadata
+// ---------------------------------------------------------------------------
+// macOS
+(?d).DS_Store
+(?d)._*
+(?d).AppleDouble
+(?d).LSOverride
+(?d).Spotlight-V100
+(?d).TemporaryItems
+(?d).Trashes
+(?d).fseventsd
+(?d).DocumentRevisions-V100
+
+// Windows
+(?d)(?i)desktop.ini
+(?d)(?i)Thumbs.db
+(?d)(?i)Thumbs.db:encryptable
+(?d)(?i)ehthumbs.db
+(?d)(?i)ehthumbs_vista.db
+(?d)$RECYCLE.BIN
+(?d)*.lnk
+
+// Linux / KDE
+(?d).directory
+(?d).Trash-*
+(?d).nfs*
+(?d).fuse_hidden*
+
+// ---------------------------------------------------------------------------
+// Office and document lock/temp files
+// ---------------------------------------------------------------------------
+// Microsoft Office owner/lock files (e.g. ~$Report.docx) and temp files
+(?d)~$*
+(?d)~*.tmp
+(?d)~WRL*.tmp
+(?d)(?i)*.~tmp
+// LibreOffice lock files
+(?d).~lock.*#
+
+// ---------------------------------------------------------------------------
+// Editors
+// ---------------------------------------------------------------------------
+// Vim/Neovim swap, undo and backup files
+(?d)*.sw[a-p]
+(?d).*.sw[a-p]
+(?d)*.un~
+(?d)*~
+(?d).netrwhist
+(?d)4913
+// Emacs lock and auto-save files
+(?d).#*
+(?d)#*#
+// JetBrains / VS Code local state
+(?d).idea/workspace.xml
+(?d).vscode/.ropeproject
+
+// ---------------------------------------------------------------------------
+// Temporary and partial files
+// ---------------------------------------------------------------------------
+(?d)*.tmp
+(?d)*.temp
+(?d)*.part
+(?d)*.crdownload
+(?d)*.download
+
+// ---------------------------------------------------------------------------
+// Build artifacts, caches and environments
+// ---------------------------------------------------------------------------
+(?d)__pycache__
+(?d).ansible
+(?d).pytest_cache
+(?d).mypy_cache
+(?d).ruff_cache
+(?d).terraform
+(?d).terragrunt-cache
+(?d).terraform.lock.hcl
+(?d).venv*
+(?d)venv
+(?d)ansible_collections
+(?d)collections
+(?d)node_modules
+(?d).direnv
+
+// ---------------------------------------------------------------------------
+// Large, machine-specific data
+// No (?d): never delete this automatically, even if its parent is removed
+// ---------------------------------------------------------------------------
+ArkDedicatedServer

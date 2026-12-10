@@ -46,7 +46,7 @@ function __tm_command() {
 
     # shellcheck disable=SC2064
     trap "tmux set-window-option -t ${__tm_window} automatic-rename on >/dev/null" "${trap_signal}"
-    tmux rename-window "$(__tm_get_hostname "$*")"
+    tmux rename-window -- "$(__tm_get_hostname "$*")"
     ;;
   esac
 
@@ -154,7 +154,7 @@ function tma() {
   echo
 
   if [[ "$CHOICE" =~ ^[0-9]+$ ]] && ((CHOICE >= 1 && CHOICE <= ${#SESSIONS[@]})); then
-    tmux attach -t "${SESSIONS[CHOICE-1]}"
+    tmux attach -t "${SESSIONS[CHOICE - 1]}"
   else
     echo "--> Invalid choice - cancelled"
     return 1
@@ -208,7 +208,7 @@ function tmk() {
   echo
 
   if [[ "$CHOICE" =~ ^[0-9]+$ ]] && ((CHOICE >= 1 && CHOICE <= ${#SESSIONS[@]})); then
-    local NAME="${SESSIONS[CHOICE-1]}"
+    local NAME="${SESSIONS[CHOICE - 1]}"
     tmux kill-session -t "$NAME"
     echo "Session '$NAME' terminated"
   else

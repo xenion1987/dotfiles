@@ -54,6 +54,11 @@ function __tm_command() {
 }
 
 function ssh() {
+  # Older remote systems (e.g. FreeBSD 11 termcap) do not know tmux-256color,
+  # so announce a widely supported terminal type to the remote side instead
+  if [[ ${TERM} == tmux* ]]; then
+    local -x TERM=screen-256color
+  fi
   __tm_command ssh "$@"
 }
 

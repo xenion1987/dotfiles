@@ -1,0 +1,49 @@
+# EditorConfig template for Ansible, YAML, Terraform, Python and shell projects.
+# Copy into a project root as ".editorconfig". https://editorconfig.org
+#
+# Honoured by: Neovim (built in), VSCode (EditorConfig extension), prettier
+# (indent, line length, line endings) and shfmt (indent and the shell keys).
+# NOT honoured by: ruff (use pyproject.toml), ansible-lint/yamllint
+# (.ansible-lint, .yamllint), yamlfmt (.yamlfmt) and terraform fmt (fixed
+# style) - keep their own configs consistent with the values below.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# YAML incl. Ansible and compose files. 2 spaces matches the defaults of
+# prettier, ansible-lint and yamllint.
+[*.{yml,yaml}]
+indent_size = 2
+
+# Jinja2 templates often contain significant whitespace; do not touch it.
+[*.j2]
+trim_trailing_whitespace = false
+insert_final_newline = false
+
+# terraform fmt always uses 2 spaces; this only keeps the editor in line.
+[*.{tf,tfvars,hcl}]
+indent_size = 2
+
+# PEP 8. ruff ignores this file: keep line-length = 88 in [tool.ruff].
+[*.py]
+indent_size = 4
+max_line_length = 88
+
+# shfmt reads these keys when formatting (equivalent to shfmt -i 2 -ci).
+[*.{sh,bash}]
+indent_size = 2
+switch_case_indent = true
+
+# Two trailing spaces are a hard line break in Markdown.
+[*.md]
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab

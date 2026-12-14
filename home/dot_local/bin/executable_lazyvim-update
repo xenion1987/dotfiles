@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Update LazyVim plugins and Mason packages headlessly.
+set -euo pipefail
+
+# Install missing, remove unused and update all plugins (blocking in headless mode).
+nvim --headless "+Lazy! sync" +qa
+
+# :MasonUpdate only refreshes the registry, it does not upgrade installed
+# packages. So refresh the registry and reinstall every outdated package.
+MASON_UPGRADE_LUA=$(
+  cat <<'EOF'
+local registry = require("mason-registry")
+
+local updated, ok = false, false
+registry.update(function(success) ok, updated = success, true end)
+vim.wait(120000, function() return updated end, 100)
+if not ok then
+  io.stderr:write("mason: registry update failed\n")
+  vim.cmd("cquit 1")
+end
+
+local pending, failed = 0, 0
+for _, pkg in ipairs(registry.get_installed_packages()) do
+  local cur = pkg:get_installed_version()
+  local got, new = pcall(pkg.get_latest_version, pkg)
+  if got and cur ~= new then
+    pending = pending + 1
+    io.stdout:write(("mason: updating %s %s -> %s\n"):format(pkg.name, cur, new))
+    pkg:install({}, function(success, err)
+      if not success then
+        failed = failed + 1
+        io.stderr:write(("mason: failed to update %s: %s\n"):format(pkg.name, tostring(err)))
+      end
+      pending = pending - 1
+    end)
+  end
+end
+
+vim.wait(600000, function() return pending == 0 end, 200)
+io.stdout:write(failed == 0 and "mason: all packages up to date\n" or "")
+vim.cmd(failed == 0 and "qa!" or "cquit 1")
+EOF
+)
+export MASON_UPGRADE_LUA
+nvim --headless -c 'lua assert(loadstring(vim.env.MASON_UPGRADE_LUA))()'

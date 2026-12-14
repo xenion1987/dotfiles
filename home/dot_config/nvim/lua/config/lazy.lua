@@ -32,7 +32,7 @@ require("lazy").setup({
   },
   install = { colorscheme = { "tokyonight", "habamax" } },
   checker = {
-    enabled = true, -- check for plugin updates periodically
+    enabled = false, -- disabled: background git fetch slows startup; run :Lazy update manually
     notify = false, -- notify on update
   }, -- automatically check for plugin updates
   performance = {

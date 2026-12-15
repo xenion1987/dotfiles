@@ -1,6 +1,7 @@
-sync_address = "https://atuin.access-intech.de"
+sync_address = "https://atuin.access-intech.de/"
 enter_accept = false
 search_mode = "fuzzy"
+bind_up_arrow = false
 [ai]
 enabled = false
 [daemon]
